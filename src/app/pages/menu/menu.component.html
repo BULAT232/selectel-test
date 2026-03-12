@@ -1,0 +1,43 @@
+<div class="menu-page">
+  <div class="menu-header">
+    <div class="menu-header__left">
+      Раздел: {{ menuService.getSelectedSection().name }}
+    </div>
+
+    <div class="menu-header__right">
+      <span>Выбрано пунктов: {{ menuService.getSelectedCount() }}</span>
+      <span>Общее значение: {{ menuService.getTotalValue() }}</span>
+    </div>
+  </div>
+
+  <div class="menu-layout">
+    <aside class="menu-sidebar">
+      <div
+        *ngFor="let section of menuService.sections"
+        class="menu-section"
+        [class.menu-section--active]="section.id === menuService.selectedSectionId"
+        (click)="selectSection(section.id)"
+      >
+        {{ section.name }}
+      </div>
+    </aside>
+
+    <main class="menu-content">
+      <label
+        *ngFor="let item of menuService.getCurrentItems()"
+        class="menu-item"
+      >
+        <input
+          type="checkbox"
+          [checked]="menuService.isItemSelected(item.id)"
+          (change)="toggleItem(item.id)"
+        />
+
+        <div class="menu-item__info">
+          <div class="menu-item__name">{{ item.name }}</div>
+          <div class="menu-item__value">Value: {{ item.value }}</div>
+        </div>
+      </label>
+    </main>
+  </div>
+</div>
